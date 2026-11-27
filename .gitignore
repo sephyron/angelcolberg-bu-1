@@ -4,6 +4,7 @@ node_modules
 .DS_Store
 
 # Accidental duplicate build output
+_build/
 _build/assets/prototypes 2/
 
 # Removed legacy assets (local copies may still exist on disk)
