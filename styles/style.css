@@ -6983,7 +6983,7 @@ body.top-search-open .dark #header-wrap:not(.not-dark) #top-search a,
 }
 
 .dark #copyrights {
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: transparent;
   color: rgba(255, 255, 255, 0.25);
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
 }
@@ -16769,7 +16769,7 @@ body.light-theme #footer {
 }
 
 body.light-theme #copyrights {
-  background-color: rgba(37, 37, 37, 0.05);
+  background-color: transparent;
   color: #5c5c54;
   text-shadow: none;
 }
