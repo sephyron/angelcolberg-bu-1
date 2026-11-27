@@ -16798,7 +16798,8 @@ body.light-theme #copyrights {
   text-shadow: none;
 }
 
-body.light-theme #copyrights .si-share {
+body.light-theme #copyrights .si-share,
+body.light-theme #section-what .si-share {
   border-top-color: rgba(37, 37, 37, 0.15);
   border-bottom-color: rgba(37, 37, 37, 0.15);
 }

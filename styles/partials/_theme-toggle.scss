@@ -216,7 +216,8 @@ body.light-theme #copyrights {
   text-shadow: none;
 }
 
-body.light-theme #copyrights .si-share {
+body.light-theme #copyrights .si-share,
+body.light-theme #section-what .si-share {
   border-top-color: $light-border;
   border-bottom-color: $light-border;
 }
