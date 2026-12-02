@@ -85,6 +85,7 @@ Project detail templates in `views/projects/inline-*.html` keep their image figu
 - Each image becomes a native anchor with a real image URL. The shared click handler prevents navigation and opens the accessible full-size viewer.
 - Mosaic dimensions and responsive behavior live in [styles/style.css](styles/style.css) and the matching [styles/partials/_portfolio.scss](styles/partials/_portfolio.scss) source.
 - The viewer supports a close control, backdrop click, and Escape. Reopening a project is guarded by `data-mosaic-initialized` so the same figures are not wrapped twice.
+- Project panels animate their measured height and then expand naturally, so long case studies are not clipped.
 
 When debugging an apparently unclickable portfolio link, inspect the browser hit target with `elementFromPoint()` before changing the anchor. The legacy floated project columns can allow a later full-width figure to overlap the metadata area; `#portfolio-ajax-single > figure.portfolio-single-image { clear: both; }` prevents that interception.
 
