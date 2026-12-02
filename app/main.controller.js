@@ -86,24 +86,33 @@
             var pulsePosition = (Math.sin(Date.now() / 1200) + 1) / 2;
             var pulseWidth = 0.12;
             var gradient = sineWaves.ctx.createLinearGradient(0, 0, sineWaves.width, 0);
-            var baseColor = isLight ? 'rgba(6, 107, 96, 0.18)' : 'rgba(23, 210, 168, 0.2)';
-            var edgeColor = isLight ? 'rgba(117, 139, 207, 0.48)' : baseColor;
+            var waveColors = isLight ? {
+                base: 'rgba(16, 104, 96, 0.36)',
+                edge: 'rgba(48, 129, 120, 0.5)',
+                pulse: 'rgba(100, 160, 150, 0.68)',
+                glow: 'rgba(6, 107, 96, 0.46)'
+            } : {
+                base: 'rgba(171, 106, 222, 0.58)',
+                edge: 'rgba(199, 144, 233, 0.72)',
+                pulse: 'rgba(226, 193, 246, 0.88)',
+                glow: 'rgba(171, 106, 222, 0.48)'
+            };
 
-            gradient.addColorStop(0, baseColor);
-            gradient.addColorStop(Math.max(0, pulsePosition - pulseWidth), baseColor);
-            gradient.addColorStop(Math.max(0, pulsePosition - pulseWidth * 0.4), edgeColor);
-            gradient.addColorStop(pulsePosition, 'rgba(255, 255, 255, 0.95)');
-            gradient.addColorStop(Math.min(1, pulsePosition + pulseWidth * 0.4), edgeColor);
-            gradient.addColorStop(Math.min(1, pulsePosition + pulseWidth), baseColor);
-            gradient.addColorStop(1, baseColor);
+            gradient.addColorStop(0, waveColors.base);
+            gradient.addColorStop(Math.max(0, pulsePosition - pulseWidth), waveColors.base);
+            gradient.addColorStop(Math.max(0, pulsePosition - pulseWidth * 0.4), waveColors.edge);
+            gradient.addColorStop(pulsePosition, waveColors.pulse);
+            gradient.addColorStop(Math.min(1, pulsePosition + pulseWidth * 0.4), waveColors.edge);
+            gradient.addColorStop(Math.min(1, pulsePosition + pulseWidth), waveColors.base);
+            gradient.addColorStop(1, waveColors.base);
             sineWaves.waves.forEach(function(wave) {
                 wave.strokeStyle = gradient;
             });
 
             var pulse = (Math.sin(Date.now() / 380) + 1) / 2;
-            sineWaves.ctx.shadowColor = isLight ? 'rgba(6, 107, 96, 0.8)' : 'rgba(23, 210, 168, 0.9)';
-            sineWaves.ctx.shadowBlur = (1.5 + pulse * 5) * sineWaves.dpr;
-            sineWaves.ctx.globalAlpha = 0.7 + pulse * 0.3;
+            sineWaves.ctx.shadowColor = waveColors.glow;
+            sineWaves.ctx.shadowBlur = (1 + pulse * 4) * sineWaves.dpr;
+            sineWaves.ctx.globalAlpha = 0.76 + pulse * 0.2;
 
             step += gradientSpeed;
             if (step >= 1) {
