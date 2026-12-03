@@ -87,15 +87,15 @@
             var pulseWidth = 0.12;
             var gradient = sineWaves.ctx.createLinearGradient(0, 0, sineWaves.width, 0);
             var waveColors = isLight ? {
-                base: 'rgba(16, 104, 96, 0.36)',
-                edge: 'rgba(48, 129, 120, 0.5)',
-                pulse: 'rgba(100, 160, 150, 0.68)',
-                glow: 'rgba(6, 107, 96, 0.46)'
+                base: 'rgba(255, 255, 255, 0.25)',
+                edge: 'rgba(255, 255, 255, 0.4)',
+                pulse: 'rgba(255, 255, 255, 0.95)',
+                glow: 'rgba(255, 255, 255, 0.25)'
             } : {
-                base: 'rgba(171, 106, 222, 0.58)',
-                edge: 'rgba(199, 144, 233, 0.72)',
-                pulse: 'rgba(226, 193, 246, 0.88)',
-                glow: 'rgba(171, 106, 222, 0.48)'
+                base: 'rgba(255, 255, 255, 0.25)',
+                edge: 'rgba(255, 255, 255, 0.4)',
+                pulse: 'rgba(255, 255, 255, 0.95)',
+                glow: 'rgba(255, 255, 255, 0.25)'
             };
 
             gradient.addColorStop(0, waveColors.base);
